@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: traffic-generator
+  labels:
+    name: traffic-generator
+spec:
+  containers:
+    - name: traffic-generator
+      image: mesrop_custom_user/traffic-generator:1.0.0
+      args:
+      # <service_name>.<namespace>.svc.cluster.local
+        - 'color-api-svc.dev.svc.cluster.local/api'
+        - '1'

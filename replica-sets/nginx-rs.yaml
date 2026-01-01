@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata:
+  name: nginx-replicaset  # имя replicaset в кластере
+spec:
+  replicas: 3  # сколько подов должно постоянно существовать
+  selector:
+    matchLabels:
+      app: nginx
+  template:  # это чертёж подка, по которому репликасет будет создавать поды
+    metadata:
+      labels:  # по лейблам репликасет понимает, что это его под
+        app: nginx
+    spec:  # это описание контейнеров внутри пода
+      containers:
+        - name: nginx
+          image: nginx:1.27.0-alpine
+          ports:
+            - containerPort: 80
